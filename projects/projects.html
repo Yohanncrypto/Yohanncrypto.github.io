@@ -1,272 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="icon" href="../assets/images/J.png" type="image/png">
-    <title>Web Development — Johann Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css">
-    <style>
-        /* ── Page-specific additions ── */
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Johann De Vera — Web Projects</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/J.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/J.png">
+  <link rel="shortcut icon" href="../assets/images/J.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/images/J.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,700;1,300&family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+    *::-webkit-scrollbar{display:none}
+    :root{
+      --u:calc(100vw/1120);
+      --cream:#fdf8ec;
+      --ink:#0a0a0a;
+      --muted:#5e5750;
+      --line:#444;
+      --body:'Bitter','Josefin Slab',serif;
+      --sans:'Raleway',sans-serif;
+    }
+    html,body{
+      width:100%;
+      min-height:100vh;
+      background:var(--cream);
+      font-family:var(--body);
+      color:var(--muted);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
 
-        body.webdev-page::before { background: none; }
+    /* Dark circle loading mask */
+    #loader{
+      position:fixed;
+      inset:0;
+      z-index:500;
+      background:#050505;
+      color:var(--cream);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      clip-path:circle(150% at 50% 50%);
+      transition:clip-path 1s cubic-bezier(.77,0,.175,1),visibility 0s linear 1s;
+    }
+    #loader.done{
+      clip-path:circle(0% at 50% 50%);
+      visibility:hidden;
+      pointer-events:none;
+    }
+    .ld-name{
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:17px;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      color:var(--cream);
+    }
+    .ld-role{
+      font-family:var(--body);
+      font-weight:300;
+      font-size:12px;
+      letter-spacing:.16em;
+      color:rgba(253,248,236,.68);
+    }
 
-        .accent-glow {
-            position: fixed; inset: 0; z-index: -1; pointer-events: none;
-            background:
-                radial-gradient(ellipse 65% 100% at -5% 55%, rgba(18,163,189,0.32) 0%, transparent 55%),
-                radial-gradient(ellipse 40% 60% at 2% 20%, rgba(14,120,150,0.18) 0%, transparent 50%);
-            transition: background 0.9s ease;
-        }
+    /* Sticky Top Navbar */
+    #topnav{
+      position:sticky;
+      top:0;
+      z-index:220;
+      width:100%;
+      height:max(48px,calc(46*var(--u)));
+      background:var(--cream);
+      border-bottom:1px solid rgba(94,87,80,.2);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 max(22px,calc(32*var(--u)));
+    }
+    .nav-brand{
+      display:flex;
+      align-items:center;
+      height:100%;
+      text-decoration:none;
+    }
+    .nav-brand img{
+      height:max(38px,calc(38*var(--u)));
+      max-height:82%;
+      width:auto;
+      object-fit:contain;
+      border-radius:6px;
+      display:block;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:max(24px,calc(32*var(--u)));
+    }
+    .nav-links a{
+      font-family:var(--body);
+      font-weight:400;
+      font-size:max(12.5px,calc(13*var(--u)));
+      letter-spacing:.08em;
+      color:var(--muted);
+      text-decoration:none;
+      padding-bottom:2px;
+      border-bottom:1.5px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active{
+      border-bottom-color:var(--muted);
+      font-weight:700;
+    }
+    #nav-toggle{
+      display:none;
+      background:none;
+      border:0;
+      color:var(--muted);
+      cursor:pointer;
+      padding:8px;
+      margin-right:-8px;
+      align-items:center;
+      justify-content:center;
+    }
+    #nav-toggle svg{width:24px;height:24px;display:block}
 
-        .back-link {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: rgba(255,255,255,0.7); text-decoration: none;
-            font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
-            transition: color .2s;
-        }
-        .back-link:hover { color: var(--teal); }
-        .back-link::before { content: '←'; font-size: 14px; }
+    .black{
+      background-color:#050505;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
 
-        .hero-content .subtitle { color: rgba(255,255,255,0.55); }
+    /* Header */
+    #proj-hero{
+      width:100%;
+      padding:calc(52*var(--u)) calc(48*var(--u)) calc(42*var(--u));
+      border-bottom:1px solid var(--line);
+    }
+    .hero-title{
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:max(42px,calc(96*var(--u)));
+      line-height:.9;
+      letter-spacing:-.02em;
+      color:var(--cream);
+    }
+    .hero-sub{
+      margin-top:calc(14*var(--u));
+      font-family:var(--body);
+      font-weight:300;
+      font-size:max(12px,calc(13.5*var(--u)));
+      letter-spacing:.14em;
+      color:rgba(253,248,236,.75);
+    }
 
-        .activity-index {
-            font-size: 10px; color: var(--teal);
-            border: 1px solid rgba(18, 163, 189, 0);
-            border-radius: 20px; padding: 2px 9px; margin-right: 8px;
-        }
+    /* Simple Clickable List */
+    .proj-list{
+      list-style:none;
+      width:100%;
+    }
+    .proj-list li{
+      border-bottom:1px solid rgba(94,87,80,.28);
+    }
+    .proj-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:calc(22*var(--u)) calc(48*var(--u));
+      text-decoration:none;
+      color:var(--muted);
+      transition:background .2s ease,color .2s ease;
+    }
+    .proj-link:hover,
+    .proj-link:focus-visible{
+      background:var(--ink);
+      color:var(--cream);
+      outline:none;
+    }
+    .proj-left{
+      display:flex;
+      align-items:baseline;
+      gap:max(16px,calc(28*var(--u)));
+    }
+    .proj-num{
+      font-family:var(--body);
+      font-weight:300;
+      font-size:max(12px,calc(13*var(--u)));
+      letter-spacing:.14em;
+      opacity:.65;
+    }
+    .proj-title{
+      font-family:var(--sans);
+      font-weight:800;
+      font-size:max(18px,calc(26*var(--u)));
+      letter-spacing:-.01em;
+      color:var(--ink);
+      transition:color .2s ease;
+    }
+    .proj-link:hover .proj-title,
+    .proj-link:focus-visible .proj-title{
+      color:var(--cream);
+    }
+    .proj-right{
+      display:flex;
+      align-items:center;
+      gap:max(14px,calc(24*var(--u)));
+      font-family:var(--body);
+      font-weight:300;
+      font-size:max(11.5px,calc(13*var(--u)));
+      letter-spacing:.12em;
+      white-space:nowrap;
+    }
+    .proj-arrow{
+      font-family:var(--sans);
+      font-weight:700;
+      font-size:18px;
+    }
 
-        /* ── Showcase layout ── */
-        .laptop-mockup {
-            width: 620px;
-            height: 400px;
-            overflow: hidden;
-            transition: transform 0.25s ease-out, opacity 0.25s ease-out;
-            will-change: transform, opacity;
-        }
-        .mockup-iframe {
-            width: 110%;
-            height: 110%;
-            margin: -5%;
-            border: none;
-            display: block;
-            pointer-events: none;
-            background: #111;
-        }
+    #foot{
+      height:max(64px,calc(82*var(--u)));
+      text-align:center;
+      padding-top:max(22px,calc(28*var(--u)));
+      font-size:max(11px,calc(13*var(--u)));
+      letter-spacing:.15em;
+    }
 
-        @media (max-width: 768px) {
-            .laptop-mockup {
-                width: min(380px, 92vw);
-                height: calc(min(380px, 92vw) * 0.62);
-                border-width: 8px;
-            }
-            .left-content { height: 30%; min-height: 150px; }
-            .right-side { height: 70%; padding-bottom: 6vh; }
-            .item-section { align-items: flex-start; padding-top: 3vh; }
-        }
-    </style>
+    @media(max-width:768px){
+      #topnav{justify-content:flex-end;padding:0 18px;height:52px}
+      .nav-brand{position:absolute;left:50%;transform:translateX(-50%)}
+      .nav-brand img{height:38px;max-height:80%;width:auto}
+      #nav-toggle{display:flex}
+      .nav-links{
+        position:fixed;
+        top:52px;
+        left:0;
+        right:0;
+        background:var(--cream);
+        border-bottom:1px solid var(--line);
+        flex-direction:column;
+        align-items:center;
+        gap:0;
+        max-height:0;
+        overflow:hidden;
+        transition:max-height .32s ease;
+      }
+      #topnav.menu-open .nav-links{max-height:280px}
+      .nav-links a{
+        width:100%;
+        text-align:center;
+        padding:15px 20px;
+        font-size:14px;
+        border-bottom:1px solid rgba(94,87,80,.12);
+      }
+      .nav-links a:last-child{border-bottom:0}
+      #proj-hero{padding:34px 20px 28px}
+      .proj-link{padding:18px 20px}
+      .proj-tag{display:none}
+    }
+  </style>
 </head>
-<body class="webdev-page">
+<body>
 
-    <div class="accent-glow" id="accentGlow"></div>
+<div id="loader" aria-live="polite" aria-label="Loading web projects">
+  <span class="ld-name">Web Projects</span>
+  <span class="ld-role">Johann Emmanuel B. De Vera</span>
+</div>
 
-    <nav class="navbar">
-        <a href="../index.html" class="back-link">Back to Portfolio</a>
-        <span class="nav-site">Yohanncrypto.github.io</span>
-    </nav>
+<nav id="topnav" aria-label="Primary navigation">
+  <a class="nav-brand" href="../portfolio.html"><img src="../assets/images/J.png" alt="Johann De Vera"></a>
+  <button id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-links" id="nav-menu">
+    <a href="../portfolio.html">Home</a>
+    <a href="../portfolio.html#mm-bar">Multimedia</a>
+    <a href="projects.html" class="active">Web Projects</a>
+    <a href="../portfolio.html#contact-sec">Socials</a>
+  </div>
+</nav>
 
-    <!-- HERO -->
-    <section class="hero-section" id="heroSection">
-        <div class="hero-content">
-            <h1>Projects</h1>
-            <p class="subtitle">Selected Activities &amp; Works</p>
-        </div>
-        <div class="scroll-indicator" id="startBtn">Tap</div>
-    </section>
+<header class="black" id="proj-hero">
+  <h1 class="hero-title">Web Projects</h1>
+  <p class="hero-sub">Selected Activities &amp; Web Works</p>
+</header>
 
-    <div class="projects-layout" id="projectsLayout">
-      <div class="scroll-track" id="scrollTrack">
-        <div class="left-content" id="leftContent"></div>
-        <div class="right-side" id="itemContainer"></div>
-      </div>
-      <div class="scroll-dots" id="scrollDots"></div>
-    </div>
+<main>
+  <ul class="proj-list" id="proj-list"></ul>
+</main>
 
-    <script>
+<footer id="foot">© 2026 Johann Emmanuel B. De Vera</footer>
 
-        const PROJECTS = [
-            { tag: 'Project',    title: 'SAMSUNG A52',              desc: 'Web Project',     href: 'A04/Johann Act 4.html',   color: [12, 36, 88] },
-            { tag: 'Project',    title: 'FairBanks',                 desc: 'Web Project',     href: 'A05/act5.html',           color: [37, 117, 252] },
-            { tag: 'Project',    title: 'Pokemon Starter Gallery',   desc: 'Web Project',     href: 'A06/act6.html',           color: [84, 6, 6] },
-            { tag: 'Project',    title: 'Harry Potter Characters',   desc: 'API Web Project', href: 'A07/Act7.html',           color: [170, 122, 90] },
-            { tag: 'Project',    title: 'Formula 1',                 desc: 'Web Project',     href: 'M01/Midterm1.html',       color: [84, 6, 6] },
-            { tag: 'Project',    title: 'Artworks',                  desc: 'Web Projects',    href: 'M02/Midterm2.html',       color: [245, 175, 25] },
-            { tag: 'Activity 2', title: 'Activity 2',                desc: 'Web Project',     href: 'A08/index.html',          color: [66, 26, 109] },
-            { tag: 'Activity 3', title: 'Activity 3',                desc: 'Web Project',     href: 'A09/index.html',          color: [243, 186, 28] },
-            { tag: 'Activity 4', title: 'Activity 4',                desc: 'Web Project',     href: 'A10/index.html',          color: [41, 139, 87] },
-            { tag: 'Activity 7', title: 'Activity 7',                desc: 'Web Project',     href: 'A12/index.html',          color: [46, 46, 46] },
-        ];
+<script>
+const PROJECTS = [
+  { tag: 'Project',    title: 'SAMSUNG A52',             href: 'A04/Johann Act 4.html' },
+  { tag: 'Project',    title: 'FairBanks',               href: 'A05/act5.html' },
+  { tag: 'Project',    title: 'Pokemon Starter Gallery', href: 'A06/act6.html' },
+  { tag: 'Project',    title: 'Harry Potter Characters', href: 'A07/Act7.html' },
+  { tag: 'Project',    title: 'Formula 1',               href: 'M01/Midterm1.html' },
+  { tag: 'Project',    title: 'Artworks',                href: 'M02/Midterm2.html' },
+  { tag: 'Activity 2', title: 'Activity 2',              href: 'A08/index.html' },
+  { tag: 'Activity 3', title: 'Activity 3',              href: 'A09/index.html' },
+  { tag: 'Activity 4', title: 'Activity 4',              href: 'A10/index.html' },
+  { tag: 'Activity 7', title: 'Activity 7',              href: 'A12/index.html' }
+];
 
-        const leftContent   = document.getElementById('leftContent');
-        const itemContainer = document.getElementById('itemContainer');
-        const scrollDotsEl  = document.getElementById('scrollDots');
+document.getElementById('proj-list').innerHTML = PROJECTS.map((p, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return `
+    <li>
+      <a class="proj-link" href="${encodeURI(p.href)}">
+        <span class="proj-left">
+          <span class="proj-num">${num}</span>
+          <span class="proj-title">${p.title}</span>
+        </span>
+        <span class="proj-right">
+          <span class="proj-tag">${p.tag}</span>
+          <span class="proj-arrow">&#8599;</span>
+        </span>
+      </a>
+    </li>`;
+}).join('');
 
-        PROJECTS.forEach((p, i) => {
-            const num = String(i + 1).padStart(2, '0');
+/* Mobile hamburger menu */
+(function(){
+  const nav = document.getElementById('topnav'), btn = document.getElementById('nav-toggle');
+  if (!nav || !btn) return;
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('menu-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('menu-open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+})();
 
-            leftContent.insertAdjacentHTML('beforeend', `
-                <div class="project-text-group${i === 0 ? ' active' : ''}" id="text-${i}">
-                    <span class="project-tag"><span class="activity-index">${num}</span>${p.tag}</span>
-                    <h2>${p.title}</h2>
-                    <p>${p.desc}</p>
-                    <a href="${p.href}" class="cta-button">View Project</a>
-                </div>`);
+/* Favicon fallback + Dark circle preloader */
+(function(){
+  const favTest = new Image();
+  favTest.onerror = () => {
+    const svg = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5e5750"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Raleway,sans-serif" font-weight="800" font-size="36" fill="#fdf8ec">J</text></svg>');
+    document.querySelectorAll('link[rel*="icon"]').forEach(l => l.href = svg);
+  };
+  favTest.src = "../assets/images/J.png";
 
-            itemContainer.insertAdjacentHTML('beforeend', `
-                <div class="item-section">
-                    <div class="showcase-wrapper">
-                        <div class="showcase-item laptop-mockup" id="item-${i}">
-                            <iframe src="${p.href}" class="mockup-iframe" loading="lazy"></iframe>
-                        </div>
-                    </div>
-                </div>`);
-
-            scrollDotsEl.insertAdjacentHTML('beforeend', `<div class="dot${i === 0 ? ' active' : ''}"></div>`);
-        });
-
-        const heroSection    = document.getElementById('heroSection');
-        const projectsLayout = document.getElementById('projectsLayout');
-        const scrollTrack    = document.getElementById('scrollTrack');
-        const accentGlow     = document.getElementById('accentGlow');
-        const items          = document.querySelectorAll('.showcase-item');
-        const texts          = document.querySelectorAll('.project-text-group');
-        const dots           = document.querySelectorAll('.dot');
-
-        function glowFor([r, g, b]) {
-            return `radial-gradient(ellipse 65% 100% at -5% 55%, rgba(${r},${g},${b},0.34) 0%, transparent 55%),` +
-                   `radial-gradient(ellipse 40% 60% at 2% 20%, rgba(${r},${g},${b},0.18) 0%, transparent 50%)`;
-        }
-
-        const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
-        const scrollEl = () => isMobile() ? itemContainer : scrollTrack;
-
-        let isHeroVisible = true;
-        let scrollCooldown = false;
-
-        function goToProjects() {
-            if (!isHeroVisible) return;
-            isHeroVisible = false;
-            heroSection.classList.add('hidden');
-            projectsLayout.classList.add('visible');
-            scrollCooldown = true;
-            setTimeout(() => { scrollCooldown = false; }, 800);
-        }
-
-        function goToHero() {
-            if (isHeroVisible || scrollCooldown) return;
-            isHeroVisible = true;
-            heroSection.classList.remove('hidden');
-            projectsLayout.classList.remove('visible');
-            scrollEl().scrollTop = 0;
-        }
-
-        // Navigation triggers
-        window.addEventListener('wheel', (e) => {
-            if (isHeroVisible) {
-                if (e.deltaY > 30) goToProjects();
-                return;
-            }
-            if (scrollEl().scrollTop <= 5 && e.deltaY < -30) goToHero();
-        }, { passive: true });
-
-        let touchStartY = 0;
-        heroSection.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
-        heroSection.addEventListener('touchend', (e) => {
-            if (touchStartY - e.changedTouches[0].clientY > 40) goToProjects();
-        }, { passive: true });
-
-        itemContainer.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
-        itemContainer.addEventListener('touchend', (e) => {
-            const dy = touchStartY - e.changedTouches[0].clientY;
-            if (itemContainer.scrollTop <= 2 && dy < -40) goToHero();
-        }, { passive: true });
-
-        document.getElementById('startBtn').addEventListener('click', goToProjects);
-
-        // Active state and visual scaling
-        let currentActive = -1;
-        let currentColor = [...PROJECTS[0].color];
-        let targetColor  = [...PROJECTS[0].color];
-        const COLOR_LERP_SPEED = 0.05;
-
-        const lerp = (a, b, t) => a + (b - a) * t;
-
-        function updateActive(index) {
-            if (index === currentActive || index < 0 || index >= items.length) return;
-            currentActive = index;
-
-            texts.forEach((t, idx) => t.classList.toggle('active', idx === index));
-            dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
-
-            targetColor = PROJECTS[index]?.color || PROJECTS[0].color;
-        }
-
-        function updateScalesAndActive() {
-            const container = scrollEl();
-            const containerRect = container.getBoundingClientRect();
-            const containerCenter = containerRect.top + containerRect.height / 2;
-            const mobile = isMobile();
-
-            let closestIndex = 0;
-            let minDistance = Infinity;
-
-            items.forEach((item, index) => {
-                const rect = item.getBoundingClientRect();
-                const itemCenter = rect.top + rect.height / 2;
-                const distance = Math.abs(containerCenter - itemCenter);
-
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    closestIndex = index;
-                }
-
-                const maxDist = containerRect.height / 1.1;
-                const scale = Math.max(0.7, Math.min(1, 1 - (distance / maxDist) * 0.35));
-                item.style.transform = `scale(${scale})`;
-
-                if (mobile) {
-                    const wrapper = item.closest('.showcase-wrapper');
-                    if (wrapper) wrapper.style.opacity = distance < 250 ? '1' : '0.15';
-                }
-            });
-
-            updateActive(closestIndex);
-        }
-
-        let ticking = false;
-        function onScroll() {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    updateScalesAndActive();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }
-
-        scrollTrack.addEventListener('scroll', onScroll, { passive: true });
-        itemContainer.addEventListener('scroll', onScroll, { passive: true });
-
-        function tickColor() {
-            currentColor = currentColor.map((c, i) => lerp(c, targetColor[i], COLOR_LERP_SPEED));
-            accentGlow.style.background = glowFor(currentColor.map(Math.round));
-            requestAnimationFrame(tickColor);
-        }
-
-        // Init
-        updateScalesAndActive();
-        tickColor();
-    </script>
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 550);
+})();
+</script>
 </body>
 </html>

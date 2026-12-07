@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Johann De Vera — Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/images/J.png">
+  <link rel="apple-touch-icon" href="assets/images/J.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,700;1,300&family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+  </style>
+</head>
+<body>
+
+<div id="loader" aria-live="polite" aria-label="Loading portfolio">
+  <span class="ld-step ld-name">Johann De Vera</span>
+  <span class="ld-step ld-role">Artist &bull; Graphic Design &bull; Creative Developer</span>
+</div>
+
+<nav id="topnav" aria-label="Primary navigation">
+  <a class="nav-brand" href="#hero"><img src="assets/images/J.png" alt="Johann De Vera"></a>
+  <button id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-links" id="nav-menu">
+    <a href="#hero">Home</a>
+    <a href="#mm-bar">Multimedia</a>
+    <a href="projects/projects.html">Web Projects</a>
+    <a href="#contact-sec">Socials</a>
+  </div>
+</nav>
+
+<header class="sec black" id="hero">
+  <div class="clip"><div class="stage"><span class="hero-title">Portfolio</span></div></div>
+  <div class="stage">
+    <div id="avatar-wrap" class="img-wrap cream-load"><img id="avatar" src="assets/images/face%20icon.png" alt="Johann"></div>
+    <p id="sub">Artist | Grapchics Design | Creative Developer</p>
+  </div>
+</header>
+
+<section class="sec rv" id="about">
+  <div class="about-top">
+    <h2>About Me</h2>
+    <p class="about-body">Hello, My name is Johann Emmanuel B. De Vera. A 22-year-old Bachelor of Science in Information Technology graduate from the Polytechnic University of the Philippines, with a strong passion for graphic design, digital art, and visual creativity. Experienced in creating event posters, promotional materials, digital illustrations, and front-end web development</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-col">
+      <div class="info-block">
+        <h2>Education</h2>
+        <p class="info-p">Polytechnic University of the Philippines<br>Bachelor of Science in Information Technology<br>Cum Laude • President's &amp; Dean's Lister<br><em>2022 – 2026</em></p>
+      </div>
+      <div class="info-block">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <span>Teamwork</span><span>Adaptable</span>
+          <span>Designs</span><span>Efficiency</span>
+          <span>Creative Thinking</span><span>initiative</span>
+          <span>Earger to learn</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-col">
+      <div class="info-block">
+        <h2>Experience</h2>
+        <p class="info-p">Luzon Development Bank | Social Media Design Intern<br><em>Feb 2026 - May 2026</em><span class="gap-top">Freelance Graphics Designer Current</span></p>
+      </div>
+      <div class="info-block">
+        <h2>Tools</h2>
+        <div class="tools-row">
+          <span class="ico-wrap img-wrap cream-load"><img class="ico" src="assets/images/Photoshop.jpg" alt="Photoshop"></span>
+          <span class="ico-wrap img-wrap cream-load"><img class="ico" src="assets/images/figma%20icon.png" alt="Figma"></span>
+          <span class="ico-wrap img-wrap cream-load"><img class="ico" src="assets/images/canva%20icon.png" alt="Canva"></span>
+          <span class="ico-wrap img-wrap cream-load"><img class="ico" src="assets/images/vsicon.png" alt="Visual Studio Code"></span>
+          <span class="ico-wrap img-wrap cream-load"><img class="ico" src="assets/images/capcuticon.png" alt="CapCut"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec rv" id="mm-bar">
+  <div class="mm-title">Multimedia</div>
+  <nav class="mm-tabs" aria-label="Multimedia categories">
+    <button type="button" class="tab active" data-cat="posters">Posters</button>
+    <button type="button" class="tab" data-cat="pubmats">Event Posters</button>
+    <button type="button" class="tab" data-cat="product">Product Design</button>
+    <button type="button" class="tab" data-cat="infographics">Infographics</button>
+  </nav>
+</div>
+
+<section class="sec black rv" id="posters"><div class="carousel" id="mm-carousel"></div></section>
+<div class="sec-gap"></div>
+
+<section class="sec rv" id="contact-sec" aria-labelledby="mmh">
+  <div class="talk-left"><div class="talk-title">Lets Talk</div></div>
+  <div class="talk-right black">
+    <h3 id="mmh">Contacts</h3>
+    <a class="talk-line" href="mailto:johanndevera555@gmail.com">johanndevera555@gmail.com</a>
+    <a class="talk-line" href="tel:09659811896">09659811896</a>
+    <div class="talk-soc">
+      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm4.82 8.41a3.91 3.91 0 0 1-2.29-.74v3.38a3.85 3.85 0 1 1-3.32-3.81v1.96a1.91 1.91 0 1 0 1.38 1.84V6.2h1.94a2.35 2.35 0 0 0 2.29 2.26Z"/></svg></a>
+      <a href="https://wa.me/639659811896" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-6.94 14.37a5.36 5.36 0 0 1-2.57-.65l-2.85.75.76-2.78a5.38 5.38 0 1 1 4.66 2.68Zm2.95-4.03c-.16-.08-.96-.47-1.11-.53s-.26-.08-.37.08-.42.53-.52.64-.19.12-.35.04a4.4 4.4 0 0 1-1.3-.8 4.86 4.86 0 0 1-.9-1.12c-.09-.16 0-.25.07-.33s.16-.19.24-.28a1.1 1.1 0 0 0 .16-.27.3.3 0 0 0-.01-.28c-.04-.08-.37-.88-.5-1.21s-.27-.27-.37-.28h-.31a.6.6 0 0 0-.44.2 1.84 1.84 0 0 0-.58 1.37 3.2 3.2 0 0 0 .67 1.7 7.33 7.33 0 0 0 2.81 2.48 3.22 3.22 0 0 0 1.98.41 1.69 1.69 0 0 0 1.12-.79 1.38 1.38 0 0 0 .1-.79c-.04-.07-.15-.11-.31-.19Z"/></svg></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="sec rv" id="foot">© 2026 Johann Emmanuel B. De Vera</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <button class="x" aria-label="Close">&times;</button>
+  <button class="pv" aria-label="Previous">&#8249;</button>
+  <div class="lb-card">
+    <div class="lb-media img-wrap"><img alt=""></div>
+    <div class="lb-info">
+      <span class="lb-cat" id="lb-cat"></span>
+      <h3 class="lb-title" id="lb-title"></h3>
+      <p class="lb-desc" id="lb-desc"></p>
+      <div class="lb-count" id="lb-count"></div>
+    </div>
+  </div>
+  <button class="nx" aria-label="Next">&#8250;</button>
+</div>
+
+<script>
+const CAT_NAMES = {
+  posters: "Posters",
+  pubmats: "Event Posters",
+  product: "Product Design",
+  infographics: "Infographics"
+};
+
+const DATA = {
+  posters: [
+    { title: "Bea Millan Windorski 1", img: "assets/images/Poster/Bea1.png", desc: "Canva & Photoshop" },
+    { title: "Bea Millan Windorski 2", img: "assets/images/Poster/Bea2.png", desc: "Canva & Photoshop" },
+    { title: "Bea Millan Windorski 3", img: "assets/images/Poster/Bea3.png", desc: "Canva & Photoshop" },
+    { title: "De Vera Poster", img: "assets/images/Poster/De%20Vera%20Poster.jpg", desc: "Photoshop" },
+    { title: "Percy Jackson S1", img: "assets/images/Poster/Percy Jackson S1.png", desc: "Canva & Photoshop" },
+    { title: "Sienna Spiro 1", img: "assets/images/Poster/Sienna1.png", desc: "Canva & Photoshop" },
+    { title: "Sienna Spiro 2", img: "assets/images/Poster/Sienna2.png", desc: "Canva & Photoshop" },
+    { title: "Sienna Spiro 3", img: "assets/images/Poster/Sienna3.png", desc: "Canva & Photoshop" }
+  ],
+  pubmats: [
+    { title: "Luzon Development Bank", img: "assets/images/Poster/LDB.png", desc: "Internship Projects" },
+    { title: "Santo Tomas Doctors", img: "assets/images/Poster/SantoTomasDoctors.png", desc: "Freelance Work" }
+  ],
+  product: [
+    { title: "zy&che", img: "assets/images/Poster/zy&che.png", desc: "Product Design for a Business" },
+    { title: "Sharks", img: "assets/images/Poster/Sharks.png", desc: "Product Design" }
+  ],
+  infographics: [
+    { title: "Infographics Group 9", img: "assets/images/Poster/Infographics GROUP9.jpg", desc: "Group Infographic Design" }
+  ]
+};
+
+function trackImg(img) {
+  const wrap = img.closest(".img-wrap");
+  if (!wrap) return;
+  wrap.classList.remove("loaded");
+  const done = () => wrap.classList.add("loaded");
+  img.addEventListener("load", done, { once: true });
+  img.addEventListener("error", done, { once: true });
+  if (img.complete && img.naturalWidth > 0) done();
+}
+document.querySelectorAll(".img-wrap img").forEach(trackImg);
+
+/* Mobile Menu */
+const nav = document.getElementById("topnav");
+const navBtn = document.getElementById("nav-toggle");
+navBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("menu-open");
+  navBtn.setAttribute("aria-expanded", String(open));
+});
+nav.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("menu-open");
+  navBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* Lightbox */
+const lb = document.getElementById("lb");
+const lbMedia = lb.querySelector(".lb-media");
+const lbImg = lb.querySelector("img");
+const lbCat = document.getElementById("lb-cat");
+const lbTitle = document.getElementById("lb-title");
+const lbDesc = document.getElementById("lb-desc");
+const lbCount = document.getElementById("lb-count");
+let lbItems = [], lbCatKey = "", lbIdx = 0;
+
+function renderLightbox() {
+  const item = lbItems[lbIdx];
+  lbMedia.classList.remove("loaded");
+  lbImg.onload = lbImg.onerror = () => lbMedia.classList.add("loaded");
+  lbImg.src = item.img;
+  lbImg.alt = item.title || "";
+  if (lbImg.complete && lbImg.naturalWidth > 0) lbMedia.classList.add("loaded");
+
+  lbCat.textContent = CAT_NAMES[lbCatKey] || "Portfolio";
+  lbTitle.textContent = item.title || "Untitled Work";
+  lbDesc.textContent = item.desc || "";
+  lbCount.textContent = `${lbIdx + 1} / ${lbItems.length}`;
+
+  const single = lbItems.length <= 1;
+  lb.querySelector(".pv").style.display = single ? "none" : "";
+  lb.querySelector(".nx").style.display = single ? "none" : "";
+}
+
+function openLightbox(items, catKey, idx) {
+  lbItems = items;
+  lbCatKey = catKey;
+  lbIdx = idx;
+  renderLightbox();
+  lb.classList.add("open");
+}
+
+function stepLightbox(dir) {
+  lbIdx = (lbIdx + dir + lbItems.length) % lbItems.length;
+  renderLightbox();
+}
+
+lb.querySelector(".x").onclick = () => lb.classList.remove("open");
+lb.querySelector(".pv").onclick = e => { e.stopPropagation(); stepLightbox(-1); };
+lb.querySelector(".nx").onclick = e => { e.stopPropagation(); stepLightbox(1); };
+lb.addEventListener("click", e => {
+  if (e.target === lb || e.target.classList.contains("lb-card")) lb.classList.remove("open");
+});
+window.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+  if (e.key === "ArrowRight") stepLightbox(1);
+});
+
+/* Multimedia Carousel (no repeat & no movement when items.length === 1) */
+const carousel = document.getElementById("mm-carousel");
+let activeCat = "posters";
+let items = DATA.posters;
+let isSingle = false;
+let rep = 1, down = false, moved = false, hovered = false, touched = false;
+let startX = 0, startScroll = 0, exactScroll = 0, lastTime = null, initialized = false;
+
+function buildCarousel() {
+  isSingle = items.length <= 1;
+  carousel.classList.toggle("single", isSingle);
+
+  if (isSingle) {
+    carousel.scrollLeft = 0;
+    carousel.innerHTML = items.map((it, i) =>
+      `<article class="card img-wrap" data-i="${i}" role="button" tabindex="0" aria-label="View ${it.title}">
+        <img src="${it.img}" alt="${it.title}" draggable="false">
+      </article>`
+    ).join("");
+    carousel.querySelectorAll("img").forEach(trackImg);
+    return;
+  }
+
+  const group = Array.from({ length: rep }, () => items).flat();
+  const loop = [...group, ...group];
+  carousel.innerHTML = loop.map((it, n) =>
+    `<article class="card img-wrap" data-i="${n % items.length}" role="button" tabindex="0" aria-label="View ${it.title}">
+      <img src="${it.img}" alt="${it.title}" draggable="false">
+    </article>`
+  ).join("");
+
+  carousel.querySelectorAll("img").forEach(im => {
+    trackImg(im);
+    im.addEventListener("load", syncCarousel);
+  });
+}
+
+function syncCarousel() {
+  if (isSingle) return;
+  const half = carousel.scrollWidth / 2;
+  if (half > 0 && half < carousel.clientWidth + 40 && rep < 16) {
+    const pos = carousel.scrollLeft;
+    rep++;
+    buildCarousel();
+    carousel.scrollLeft = exactScroll = pos;
+    syncCarousel();
+    return;
+  }
+  if (!initialized && half > 0) {
+    carousel.scrollLeft = exactScroll = half;
+    initialized = true;
+  }
+}
+
+window.addEventListener("resize", syncCarousel);
+carousel.addEventListener("mouseenter", () => hovered = true);
+carousel.addEventListener("mouseleave", () => { hovered = false; exactScroll = carousel.scrollLeft; });
+carousel.addEventListener("touchstart", () => { touched = true; moved = false; }, { passive: true });
+carousel.addEventListener("touchmove", () => { moved = true; }, { passive: true });
+carousel.addEventListener("touchend", () => { touched = false; exactScroll = carousel.scrollLeft; }, { passive: true });
+
+carousel.addEventListener("mousedown", e => {
+  if (isSingle) return;
+  down = true;
+  moved = false;
+  carousel.classList.add("dragging");
+  startX = e.pageX;
+  startScroll = carousel.scrollLeft;
+});
+window.addEventListener("mouseup", () => {
+  if (!down) return;
+  down = false;
+  carousel.classList.remove("dragging");
+  exactScroll = carousel.scrollLeft;
+});
+carousel.addEventListener("mousemove", e => {
+  if (!down || isSingle) return;
+  if (Math.abs(e.pageX - startX) > 5) moved = true;
+  e.preventDefault();
+  carousel.scrollLeft = exactScroll = startScroll - (e.pageX - startX) * 1.4;
+});
+
+carousel.addEventListener("click", e => {
+  if (moved) { moved = false; return; }
+  const card = e.target.closest(".card");
+  if (card) openLightbox(items, activeCat, Number(card.dataset.i));
+});
+carousel.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".card");
+  if (!card) return;
+  e.preventDefault();
+  openLightbox(items, activeCat, Number(card.dataset.i));
+});
+
+carousel.addEventListener("scroll", () => {
+  if (isSingle) return;
+  const half = carousel.scrollWidth / 2;
+  if (half <= 0) return;
+  if (carousel.scrollLeft >= half) carousel.scrollLeft = exactScroll = carousel.scrollLeft - half;
+  else if (carousel.scrollLeft <= 0) carousel.scrollLeft = exactScroll = carousel.scrollLeft + half;
+}, { passive: true });
+
+(function animate(time) {
+  if (lastTime !== null && !isSingle && !down && !hovered && !touched) {
+    const half = carousel.scrollWidth / 2;
+    if (half > 0) {
+      exactScroll -= 38 * (time - lastTime) / 1000;
+      if (exactScroll <= 0) exactScroll += half;
+      carousel.scrollLeft = exactScroll;
+    }
+  } else {
+    exactScroll = carousel.scrollLeft;
+  }
+  lastTime = time;
+  requestAnimationFrame(animate);
+})(0);
+
+document.querySelectorAll("#mm-bar .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.cat;
+    if (!DATA[cat]) return;
+    document.querySelectorAll("#mm-bar .tab").forEach(b => b.classList.toggle("active", b === btn));
+    activeCat = cat;
+    items = DATA[cat];
+    rep = 1;
+    initialized = false;
+    buildCarousel();
+    syncCarousel();
+  });
+});
+
+buildCarousel();
+syncCarousel();
+
+/* Preloader + Scroll Reveals */
+const loader = document.getElementById("loader");
+document.querySelectorAll(".ld-step").forEach((s, i) => setTimeout(() => s.classList.add("on"), i * 180));
+
+const urls = new Set([...document.querySelectorAll("img")].map(img => img.src).filter(Boolean));
+Object.values(DATA).flat().forEach(it => { if (it.img) urls.add(it.img); });
+
+const fontReady = document.fonts ? document.fonts.ready : Promise.resolve();
+const imgReady = [...urls].map(src => new Promise(res => {
+  const im = new Image();
+  im.onload = im.onerror = res;
+  im.src = src;
+}));
+
+Promise.all([fontReady, ...imgReady, new Promise(r => setTimeout(r, 650))]).then(() => {
+  loader.classList.add("done");
+  document.body.classList.add("site-ready");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+});
+</script>
+</body>
+</html>
